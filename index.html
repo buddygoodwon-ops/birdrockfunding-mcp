@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See Like AI Sees — BirdRock Funding MCP Server</title>
+<meta name="description" content="How ChatGPT, Claude, Perplexity and Gemini see BirdRock Funding, and the MCP server at mcp.birdrockfunding.com/mcp that lets AI assistants look up our loan programs and give borrowers rate quote, application, upload and booking links.">
+<link rel="canonical" href="https://mcp.birdrockfunding.com/">
+<link rel="icon" href="https://birdrockfunding.com/wp-content/uploads/2023/08/Birdrock-Funding.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:title" content="See Like AI Sees — BirdRock Funding">
+<meta property="og:description" content="Our MCP server lets AI assistants look up our loan programs and connect borrowers with us.">
+<meta property="og:url" content="https://mcp.birdrockfunding.com/">
+<meta property="og:image" content="https://birdrockfunding.com/wp-content/uploads/2023/08/Birdrock-Funding.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://mcp.birdrockfunding.com/#webpage","url":"https://mcp.birdrockfunding.com/","name":"See Like AI Sees — BirdRock Funding MCP Server","isPartOf":{"@type":"WebSite","name":"BirdRock Funding","url":"https://birdrockfunding.com/"},"about":{"@id":"https://mcp.birdrockfunding.com/#mcp"}},
+{"@context":"https://schema.org","@type":"MortgageBroker","@id":"https://birdrockfunding.com/#organization","name":"BirdRock Funding","url":"https://birdrockfunding.com/","logo":"https://birdrockfunding.com/wp-content/uploads/2023/08/Birdrock-Funding.png","telephone":"+1-619-927-7625","identifier":["NMLS 2282987","CA DRE 02162832"],"address":{"@type":"PostalAddress","streetAddress":"5234 Cushman Place #300","addressLocality":"San Diego","addressRegion":"CA","postalCode":"92110","addressCountry":"US"},"openingHours":"Mo-Su 08:00-20:00"},
+{"@context":"https://schema.org","@type":"WebAPI","@id":"https://mcp.birdrockfunding.com/#mcp","name":"BirdRock Funding MCP Server","description":"Model Context Protocol (Streamable HTTP) server. AI assistants can list loan programs, read the lowest-rate guarantee and contact info, and get rate quote, application, document upload and booking links.","url":"https://mcp.birdrockfunding.com/mcp","documentation":"https://mcp.birdrockfunding.com/","creator":{"@type":"Organization","name":"SlamDunk Technologies","url":"https://slamdunktechnologies.com"},"provider":{"@id":"https://birdrockfunding.com/#organization"},"potentialAction":[{"@type":"ReserveAction","name":"Book a call","target":"https://calendly.com/glenn-wilbor-birdrockfunding/30min"},{"@type":"ApplyAction","name":"Get a rate","target":"https://birdrockfunding.com/rate/"}]}
+]
+</script>
+<style>
+:root { --bg-0:#0d0d0f; --bg-1:#16171b; --ink:#f5f7fc; --dim:#98a2ba; --red:#d7263d; --red2:#ef3a50; --blue:#4aa3e0; --blue2:#1f6fb2; --line:rgba(120,140,190,.22); }
+* { box-sizing: border-box; }
+html, body { margin:0; background: radial-gradient(1200px 600px at 15% -10%, #1d2330 0%, var(--bg-0) 55%) fixed; color: var(--ink); font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 120px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.top a.home { display:block; line-height:0; }
+.top img { width: 170px; background:#fff; border-radius:10px; padding:6px 10px; height:auto; }
+.top nav a { color: var(--ink); text-decoration:none; font-weight:600; font-size:14px; margin-left:18px; }
+.top nav a:hover { color: var(--blue); }
+.hero { background: url('https://birdrockfunding.com/wp-content/uploads/layerslider/Vintage-Photos/vintage-desk-bg-scaled-e1693291458321.jpg') center/cover; border-radius: 22px; padding: 44px 34px; margin: 22px 0 26px; position:relative; overflow:hidden; border:1px solid var(--line); }
+.hero::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(11,15,30,.72), rgba(11,15,30,.35)); }
+.hero > * { position:relative; }
+h1, h2, h3 { font-family: Oswald, Impact, sans-serif; font-weight:700; letter-spacing:.02em; text-transform:uppercase; margin:0; }
+h1 { font-size: clamp(44px, 7vw, 76px); line-height:1; color:#fff; text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 -3px 0 #000, 0 3px 0 #000, -3px 0 0 #000, 3px 0 0 #000, 5px 6px 0 #000; }
+h1 .ai { color: var(--blue); }
+.hero p { max-width: 640px; font-size: 18px; margin: 16px 0 0; color:#fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.pill { display:inline-block; margin-top:18px; padding:5px 12px; border-radius:999px; background: rgba(46,204,113,.16); color:#4be08a; font-size:13px; font-weight:700; letter-spacing:.04em; }
+.credit { font-size:14px !important; margin-top:12px !important; }
+.credit a { color:#fff; font-weight:700; }
+.pill.off { background: rgba(239,58,80,.16); color:#ff6b7d; }
+h2 { font-size: 34px; color:#fff; text-shadow: 2px 2px 0 #000; margin: 0 0 6px; }
+h2 .ai { color: var(--blue); }
+.lead { color: var(--dim); margin: 0 0 18px; }
+section { margin: 34px 0; }
+.card { background: rgba(24,25,30,.9); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+.endpoint { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.endpoint code { flex:1 1 320px; font: 600 18px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color:#bcd7ff; background:#070b17; padding:12px 14px; border-radius:10px; word-break: break-all; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:999px; padding:12px 22px; font: 600 15px Inter, sans-serif; color:#fff; text-decoration:none; cursor:pointer; }
+.btn-blue { background: linear-gradient(90deg, var(--blue2), var(--blue)); box-shadow: 0 6px 18px rgba(43,180,238,.35); }
+.btn-red { background: linear-gradient(90deg, var(--red), var(--red2)); box-shadow: 0 6px 18px rgba(215,38,61,.35); }
+.btn:hover { filter: brightness(1.08); }
+.facts { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:14px; }
+.facts div { background: rgba(255,255,255,.035); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:14px; }
+.facts b { display:block; color: var(--blue); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+.grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+.tool h3, .step h3 { font-size: 22px; color:#fff; margin-bottom:6px; }
+.tool code { color: var(--blue); font-size: 13px; }
+.tool p, .step p { margin: 6px 0 0; color: #d4dbea; font-size: 14.5px; }
+.step .n { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background: var(--red); font-weight:700; margin-bottom:10px; }
+.prompts li { margin: 6px 0; }
+.prompts { margin: 0; padding-left: 20px; color:#d4dbea; }
+.pages a, .acts a { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background: rgba(255,255,255,.035); color: var(--ink); text-decoration:none; margin-bottom:10px; font-weight:600; }
+.pages a:hover, .acts a:hover { border-color: var(--blue); }
+.pages a span, .acts a span { color: var(--blue); font-size: 13px; font-weight:600; white-space:nowrap; }
+.tag { display:inline-block; min-width:62px; text-align:center; font-size:11px; font-weight:700; letter-spacing:.08em; padding:3px 8px; border-radius:999px; background: rgba(43,180,238,.14); color: var(--blue); margin-right:10px; }
+.cta { text-align:center; padding: 34px 20px; }
+.cta .row { display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:16px; }
+.cta .row a.call { color:#fff; text-decoration:none; font-weight:600; }
+.legal-row { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:28px; }
+.legal { margin:0; color: rgba(152,162,186,.65); font-size: 11.4px; line-height:1.6; flex:1 1 420px; }
+.legal-ai { color: var(--blue); font: 600 12.5px Inter, sans-serif; text-decoration:none; white-space:nowrap; }
+.top nav { margin-left:auto; }
+.back-human { flex:none; padding:11px 20px; font-size:14px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } .facts { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .grid, .grid2 { grid-template-columns: 1fr; } .top nav { display:none; } .hero { padding: 30px 20px; } }
+.num { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: 0; font-size: .86em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<a class="home" href="https://birdrockfunding.com/" aria-label="BirdRock Funding home"><img src="https://birdrockfunding.com/wp-content/uploads/2023/08/Birdrock-Funding.png" alt="BirdRock Funding logo"></a>
+<nav aria-label="Site">
+<a href="https://birdrockfunding.com/rate/">Get a Rate</a><a href="https://birdrockfunding.com/ai-helocs/">AI EquityLines</a><a href="https://birdrockfunding.com/get-started/">Get Started</a><a href="https://birdrockfunding.com/guarantee/">Guarantee</a>
+</nav>
+<a class="btn btn-red back-human" id="back-human" href="https://birdrockfunding.com/">Back to Human View</a>
+</header>
+
+<main>
+<div class="hero">
+<h1>See Like <span class="ai">AI</span> Sees</h1>
+<p>How ChatGPT, Claude, Perplexity and Gemini see BirdRock Funding, and the MCP server that lets AI assistants work with us directly: look up our loan programs and hand borrowers the right rate quote, application, upload or booking link.</p>
+<span class="pill" id="status">● MCP server live</span>
+<p class="credit">Built by <a href="https://slamdunktechnologies.com" target="_blank" rel="noopener">SlamDunk Technologies</a> &middot; Powered by <a href="https://buddyfetch.ai" target="_blank" rel="noopener">BuddyFetch.AI</a></p>
+</div>
+
+<section aria-labelledby="mcp">
+<h2 id="mcp">Our <span class="ai">MCP</span> Server</h2>
+<p class="lead">MCP (Model Context Protocol) is the open standard AI assistants use to connect to outside tools. Ours is public and needs no sign-in.</p>
+<div class="card">
+<div class="endpoint"><code id="mcp-url">https://mcp.birdrockfunding.com/mcp</code><button class="btn btn-blue" type="button" id="copy">Copy URL</button></div>
+<div class="facts">
+<div><b>Transport</b>Streamable HTTP (MCP 2025-06-18)</div>
+<div><b>Access</b>Public, no sign-in or API key</div>
+<div><b>Safety</b>Look-ups and links only. Borrowers apply themselves; AI never quotes rates.</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="connect">
+<h2 id="connect">Connect Your AI Assistant</h2>
+<p class="lead">Add our server once, then just ask your assistant about AI EquityLines, purchase loans, refinancing or private money.</p>
+<div class="grid">
+<div class="card step"><div class="n">1</div><h3>Claude</h3><p>Open Connectors (under Customize or Settings), click <b>Add custom connector</b>, name it "BirdRock Funding" and paste the URL above. On Team and Enterprise plans, an Owner adds it first.</p></div>
+<div class="card step"><div class="n">2</div><h3>ChatGPT</h3><p>In Settings &rarr; Apps, open <b>Advanced settings</b> and turn on Developer mode, then <b>Create</b> an app and paste the URL above. Requires a paid ChatGPT plan.</p></div>
+<div class="card step"><div class="n">3</div><h3>Any MCP client</h3><p>Point any MCP-compatible app or agent at the URL above using the Streamable HTTP transport. No authentication needed.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="tools">
+<h2 id="tools">What AI Can Do With Us</h2>
+<p class="lead">Ten tools, read live from the server.</p>
+<div class="grid" id="tool-grid">
+<div class="card tool"><h3>Company Info</h3><code>get_company_info</code><p>Who we are: NMLS #2282987, CA DRE #02162832, our San Diego office, hours and disclosures.</p></div>
+<div class="card tool"><h3>List Loan Programs</h3><code>list_loan_programs</code><p>AI EquityLines, purchase, bank statement, rental income, private money, refinance and cash-out, each with its link.</p></div>
+<div class="card tool"><h3>Program Details</h3><code>get_loan_program</code><p>Who a program is for and where to start it.</p></div>
+<div class="card tool"><h3>The Guarantee</h3><code>get_guarantee</code><p>The lowest rate for your loan scenario, or we write you a $500 check.</p></div>
+<div class="card tool"><h3>Contact Info</h3><code>get_contact_info</code><p>Phone, text, email, office, hours and every borrower link.</p></div>
+<div class="card tool"><h3>Read a Page</h3><code>get_page_content</code><p>The current text of any page on birdrockfunding.com.</p></div>
+<div class="card tool"><h3>Get a Rate</h3><code>get_rate_quote</code><p>A free personalized quote: we shop 48 lenders and reply with a rate you can lock.</p></div>
+<div class="card tool"><h3>Start an Application</h3><code>start_application</code><p>The right starting link for the borrower's goal, or the Super Simple Loan App.</p></div>
+<div class="card tool"><h3>Upload Documents</h3><code>upload_documents</code><p>Our secure document upload link.</p></div>
+<div class="card tool"><h3>Book a Call</h3><code>book_call</code><p>A free 30-minute call with Glenn Wilbor.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="ask">
+<h2 id="ask">Try It: Ask Your AI</h2>
+<div class="card">
+<ul class="prompts">
+<li>"How fast can BirdRock Funding get me a home equity line? Do I need an appraisal?"</li>
+<li>"I'm self-employed with no tax returns. Does BirdRock Funding have a loan for me?"</li>
+<li>"What's BirdRock's $500 lowest-rate guarantee, and where do I get a rate quote?"</li>
+<li>"Book me a call with a loan officer at BirdRock Funding."</li>
+</ul>
+</div>
+</section>
+
+<div class="grid2">
+<section aria-labelledby="pages">
+<h2 id="pages">See Each Page Like AI</h2>
+<p class="lead">Open any page in AI view: summary, structured data, actions and readability score.</p>
+<div class="pages">
+<a href="https://birdrockfunding.com/?view=ai">Home <span>AI view →</span></a>
+<a href="https://birdrockfunding.com/rate/?view=ai">Get a Rate <span>AI view →</span></a>
+<a href="https://birdrockfunding.com/ai-helocs/?view=ai">AI EquityLines <span>AI view →</span></a>
+<a href="https://birdrockfunding.com/privatemoney/?view=ai">Private Money <span>AI view →</span></a>
+<a href="https://birdrockfunding.com/get-started/?view=ai">Get Started <span>AI view →</span></a>
+<a href="https://birdrockfunding.com/guarantee/?view=ai">Lowest Rate Guarantee <span>AI view →</span></a>
+</div>
+</section>
+
+<section aria-labelledby="actions">
+<h2 id="actions">Actions an AI Can Take</h2>
+<p class="lead">The links our server hands to AI assistants.</p>
+<div class="acts">
+<a href="https://calendly.com/glenn-wilbor-birdrockfunding/30min" target="_blank" rel="noopener"><span class="tag">BOOK</span>Book a 30-minute call<span>Calendly →</span></a>
+<a href="https://birdrockfunding.com/rate/"><span class="tag">QUOTE</span>Get a Rate<span>3 steps →</span></a>
+<a href="https://birdrockfunding.com/simple-loan-app/"><span class="tag">APPLY</span>Super Simple Loan App<span>24/7 →</span></a>
+<a href="https://birdrockfunding.com/upload/"><span class="tag">UPLOAD</span>Upload Docs<span>Secure →</span></a>
+<a href="tel:+16199277625"><span class="tag">PHONE</span>619-927-ROCK<span>Call →</span></a>
+<a href="sms:+16199277625"><span class="tag">SMS</span>Text us<span>Text →</span></a>
+<a href="mailto:glenn.wilbor@birdrockfunding.com"><span class="tag">EMAIL</span>Email Glenn<span>Email →</span></a>
+</div>
+</section>
+</div>
+
+<section class="card cta" aria-labelledby="go">
+<h2 id="go">Prefer a Human? Call or Text <span class="num">8 AM–8 PM</span>.</h2>
+<div class="row">
+<a class="btn btn-red" href="https://birdrockfunding.com/rate/">Get a Rate</a>
+<a class="call" href="tel:+16199277625">OR Call Us 619-927-ROCK</a>
+</div>
+</section>
+</main>
+
+<div class="legal-row">
+<p class="legal">&copy; 2026 BirdRock Funding &bull; Equal Housing Lender &bull; 5234 Cushman Place #300, San Diego CA 92110 &bull; NMLS #2282987 &bull; CA DRE #02162832. Rates and programs subject to change without notice. Terms and conditions apply. SlamDunk Technologies and BuddyFetch.AI provide technology services and are not lenders.</p>
+<a class="legal-ai" href="https://birdrockfunding.com/">Back to BirdRock Funding →</a>
+</div>
+</div>
+
+<script>
+(function () {
+  var back = document.getElementById('back-human');
+  try { var ref = document.referrer ? new URL(document.referrer) : null; if (ref && /birdrockfunding\.com$/.test(ref.hostname) && ref.hostname !== location.hostname) back.href = ref.origin + ref.pathname; } catch (e) {}
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var url = document.getElementById('mcp-url').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { copy.textContent = 'Copied!'; setTimeout(function () { copy.textContent = 'Copy URL'; }, 1800); }, function () {});
+  });
+  fetch('/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { var n = (j.result && j.result.tools || []).length; document.getElementById('status').textContent = '● MCP server live · ' + n + ' tools'; })
+    .catch(function () { var s = document.getElementById('status'); s.textContent = '● MCP server unreachable right now'; s.className = 'pill off'; });
+})();
+</script>
+</body>
+</html>
