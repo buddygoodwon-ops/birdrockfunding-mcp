@@ -8,8 +8,10 @@
   if (window.__brfSeeLikeAI) return;
   window.__brfSeeLikeAI = true;
 
-  var MCP_URL = "https://mcp.birdrockfunding.com/mcp";
-  var MCP_HOME = "https://mcp.birdrockfunding.com/";
+  // Use whichever host served this script (mcp.birdrockfunding.com, or birdrockfunding-mcp.pages.dev until DNS is set up).
+  var BASE = (function () { try { return new URL(document.currentScript.src).origin; } catch (e) { return "https://mcp.birdrockfunding.com"; } })();
+  var MCP_URL = BASE + "/mcp";
+  var MCP_HOME = BASE + "/";
   var LOGO = "https://birdrockfunding.com/wp-content/uploads/2023/08/Birdrock-Funding.png";
   var PAGES = [
     ["Home", "/"],
